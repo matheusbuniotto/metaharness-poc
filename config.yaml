@@ -1,0 +1,34 @@
+task: classification
+task_config:
+  datasets:
+    - sentiment
+    - topic
+    - spam
+  test_size: 0.2
+  seed: 42
+
+model:
+  provider: openai  # mock | openai | anthropic
+  name: gpt-4o-mini
+  # For real models:
+  # provider: openai
+  # name: gpt-4o
+  # api_key_env: OPENAI_API_KEY
+
+proposer:
+  provider: claude-code  # claude-code | local
+  model: opus-4-5
+  # For local fallback:
+  # provider: local
+  # model: openai/gpt-4o
+  # api_key_env: OPENAI_API_KEY
+
+search:
+  iterations: 20
+  candidates_per_iteration: 2
+  max_context_tokens: 500000
+  population_init: tasks/classification/harnesses/
+
+output:
+  archive_dir: archive
+  run_id_prefix: run

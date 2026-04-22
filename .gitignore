@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Env
+.env
+.env.local
+
+# Archives (generated at runtime)
+archive/
+archive_bak/
+
+# OS
+.DS_Store
+*.swp
+
+# Editors
+.vscode/
+.idea/
